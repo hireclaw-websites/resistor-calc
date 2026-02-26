@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ResistorCalc - Color Code Calculator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🔌 ResistorCalc</h1>
+            <p>Resistor Color Code Calculator</p>
+        </header>
+
+        <main>
+            <!-- Mode Toggle -->
+            <div class="mode-toggle">
+                <button id="mode-calc" class="active">Colors → Value</button>
+                <button id="mode-reverse">Value → Colors</button>
+            </div>
+
+            <!-- Band Count Toggle -->
+            <div class="band-toggle">
+                <button id="band-4" class="active">4 Band</button>
+                <button id="band-5">5 Band</button>
+            </div>
+
+            <!-- Color to Value Calculator -->
+            <div id="calc-section" class="section active">
+                <div class="resistor-display">
+                    <div class="resistor-body">
+                        <div class="wire left"></div>
+                        <div class="ceramic-body">
+                            <div class="band" id="band1" data-band="0" style="background-color: #8B4513;"></div>
+                            <div class="band" id="band2" data-band="1" style="background-color: #000000;"></div>
+                            <div class="band" id="band3" data-band="2" style="background-color: #FF0000;"></div>
+                            <div class="band multiplier" id="band4" data-band="3" style="background-color: #FFD700;"></div>
+                            <div class="band tolerance" id="band5" data-band="4" style="background-color: #C0C0C0;"></div>
+                        </div>
+                        <div class="wire right"></div>
+                    </div>
+                </div>
+
+                <div class="color-selectors">
+                    <div class="selector-group" id="selector-1">
+                        <label>1st Digit</label>
+                        <select id="select-1"></select>
+                    </div>
+                    <div class="selector-group" id="selector-2">
+                        <label>2nd Digit</label>
+                        <select id="select-2"></select>
+                    </div>
+                    <div class="selector-group" id="selector-3" style="display: none;">
+                        <label>3rd Digit</label>
+                        <select id="select-3"></select>
+                    </div>
+                    <div class="selector-group">
+                        <label>Multiplier</label>
+                        <select id="select-multiplier"></select>
+                    </div>
+                    <div class="selector-group">
+                        <label>Tolerance</label>
+                        <select id="select-tolerance"></select>
+                    </div>
+                </div>
+
+                <div class="result-box">
+                    <div class="result-value" id="result-value">1.0 kΩ ± 10%</div>
+                    <div class="result-details" id="result-details">1000 Ω ± 100 Ω</div>
+                </div>
+            </div>
+
+            <!-- Value to Color Calculator -->
+            <div id="reverse-section" class="section">
+                <div class="input-group">
+                    <label for="resistor-value">Enter Resistance Value</label>
+                    <div class="value-input">
+                        <input type="number" id="resistor-value" placeholder="e.g., 4.7" step="0.01">
+                        <select id="value-unit">
+                            <option value="1">Ω</option>
+                            <option value="1000" selected>kΩ</option>
+                            <option value="1000000">MΩ</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label for="tolerance-select">Select Tolerance</label>
+                    <select id="tolerance-select">
+                        <option value="1">± 1% (Brown)</option>
+                        <option value="2">± 2% (Red)</option>
+                        <option value="0.5">± 0.5% (Green)</option>
+                        <option value="0.25">± 0.25% (Blue)</option>
+                        <option value="0.1">± 0.1% (Violet)</option>
+                        <option value="0.05">± 0.05% (Gray)</option>
+                        <option value="5" selected>± 5% (Gold)</option>
+                        <option value="10">± 10% (Silver)</option>
+                    </select>
+                </div>
+
+                <button id="calculate-colors" class="calc-btn">Find Color Code</button>
+
+                <div class="reverse-result" id="reverse-result">
+                    <div class="resistor-display small">
+                        <div class="resistor-body">
+                            <div class="wire left"></div>
+                            <div class="ceramic-body">
+                                <div class="band" id="rev-band1"></div>
+                                <div class="band" id="rev-band2"></div>
+                                <div class="band" id="rev-band3" style="display: none;"></div>
+                                <div class="band multiplier" id="rev-band4"></div>
+                                <div class="band tolerance" id="rev-band5"></div>
+                            </div>
+                            <div class="wire right"></div>
+                        </div>
+                    </div>
+                    <div class="color-code-text" id="color-code-text"></div>
+                </div>
+            </div>
+
+            <!-- Color Reference Table -->
+            <div class="reference-section">
+                <h3>📋 Color Code Reference</h3>
+                <table class="color-table">
+                    <thead>
+                        <tr>
+                            <th>Color</th>
+                            <th>Digit</th>
+                            <th>Multiplier</th>
+                            <th>Tolerance</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td><span class="color-swatch" style="background: #000;"></span> Black</td><td>0</td><td>×1</td><td>-</td></tr>
+                        <tr><td><span class="color-swatch" style="background: #8B4513;"></span> Brown</td><td>1</td><td>×10</td><td>±1%</td></tr>
+                        <tr><td><span class="color-swatch" style="background: #FF0000;"></span> Red</td><td>2</td><td>×100</td><td>±2%</td></tr>
+                        <tr><td><span class="color-swatch" style="background: #FFA500;"></span> Orange</td><td>3</td><td>×1k</td><td>-</td></tr>
+                        <tr><td><span class="color-swatch" style="background: #FFFF00;"></span> Yellow</td><td>4</td><td>×10k</td><td>-</td></tr>
+                        <tr><td><span class="color-swatch" style="background: #008000;"></span> Green</td><td>5</td><td>×100k</td><td>±0.5%</td></tr>
+                        <tr><td><span class="color-swatch" style="background: #0000FF;"></span> Blue</td><td>6</td><td>×1M</td><td>±0.25%</td></tr>
+                        <tr><td><span class="color-swatch" style="background: #EE82EE;"></span> Violet</td><td>7</td><td>×10M</td><td>±0.1%</td></tr>
+                        <tr><td><span class="color-swatch" style="background: #808080;"></span> Gray</td><td>8</td><td>×100M</td><td>±0.05%</td></tr>
+                        <tr><td><span class="color-swatch" style="background: #FFF;"></span> White</td><td>9</td><td>×1G</td><td>-</td></tr>
+                        <tr><td><span class="color-swatch" style="background: #FFD700;"></span> Gold</td><td>-</td><td>×0.1</td><td>±5%</td></tr>
+                        <tr><td><span class="color-swatch" style="background: #C0C0C0;"></span> Silver</td><td>-</td><td>×0.01</td><td>±10%</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </main>
+
+        <footer>
+            <p>Made with ⚡ for electronics enthusiasts</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

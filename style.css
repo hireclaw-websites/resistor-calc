@@ -1,0 +1,474 @@
+/* ResistorCalc - Electronics Aesthetic Styles */
+
+:root {
+    /* Breadboard Colors */
+    --breadboard-bg: #f5e6c8;
+    --breadboard-dark: #d4c4a0;
+    --breadboard-hole: #2a2520;
+    --resistor-body: #f4d03f;
+    --resistor-ceramic: #e8dcc0;
+    --wire-copper: #b87333;
+    --wire-silver: #c0c0c0;
+    
+    /* Color Code Colors */
+    --color-black: #1a1a1a;
+    --color-brown: #8B4513;
+    --color-red: #dc2626;
+    --color-orange: #f97316;
+    --color-yellow: #facc15;
+    --color-green: #16a34a;
+    --color-blue: #2563eb;
+    --color-violet: #9333ea;
+    --color-gray: #6b7280;
+    --color-white: #f9fafb;
+    --color-gold: #fbbf24;
+    --color-silver: #9ca3af;
+    
+    /* UI Colors */
+    --text-primary: #1f2937;
+    --text-secondary: #6b7280;
+    --accent: #059669;
+    --accent-hover: #047857;
+    --border: #d1d5db;
+    --shadow: rgba(0, 0, 0, 0.1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, var(--breadboard-bg) 0%, var(--breadboard-dark) 100%);
+    min-height: 100vh;
+    color: var(--text-primary);
+    padding: 20px;
+}
+
+.container {
+    max-width: 900px;
+    margin: 0 auto;
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 20px 60px var(--shadow);
+    overflow: hidden;
+}
+
+/* Header */
+header {
+    background: linear-gradient(135deg, #1f2937 0%, #374151 100%);
+    color: white;
+    padding: 30px;
+    text-align: center;
+    border-bottom: 4px solid var(--wire-copper);
+}
+
+header h1 {
+    font-size: 2.5rem;
+    margin-bottom: 8px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+}
+
+header p {
+    color: #9ca3af;
+    font-size: 1.1rem;
+}
+
+/* Main Content */
+main {
+    padding: 30px;
+}
+
+/* Mode Toggle */
+.mode-toggle, .band-toggle {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+.mode-toggle button, .band-toggle button {
+    padding: 12px 24px;
+    border: 2px solid var(--border);
+    background: #f3f4f6;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.mode-toggle button:hover, .band-toggle button:hover {
+    background: #e5e7eb;
+    transform: translateY(-2px);
+}
+
+.mode-toggle button.active, .band-toggle button.active {
+    background: var(--accent);
+    color: white;
+    border-color: var(--accent);
+    box-shadow: 0 4px 12px rgba(5, 150, 105, 0.3);
+}
+
+/* Sections */
+.section {
+    display: none;
+    animation: fadeIn 0.3s ease;
+}
+
+.section.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Resistor Display */
+.resistor-display {
+    background: linear-gradient(180deg, #e5e7eb 0%, #d1d5db 50%, #e5e7eb 100%);
+    border-radius: 12px;
+    padding: 40px 20px;
+    margin-bottom: 30px;
+    box-shadow: inset 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.resistor-display.small {
+    padding: 25px 15px;
+    margin: 20px 0;
+}
+
+.resistor-body {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.wire {
+    width: 60px;
+    height: 4px;
+    background: linear-gradient(180deg, var(--wire-silver) 0%, var(--wire-copper) 50%, var(--wire-silver) 100%);
+    position: relative;
+}
+
+.wire::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 6px;
+    height: 12px;
+    background: var(--wire-copper);
+    border-radius: 3px;
+}
+
+.ceramic-body {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: linear-gradient(180deg, #f5e6c8 0%, #e8dcc0 30%, #d4c4a0 50%, #e8dcc0 70%, #f5e6c8 100%);
+    padding: 15px 25px;
+    border-radius: 8px;
+    box-shadow: 
+        0 4px 8px rgba(0,0,0,0.15),
+        inset 0 1px 2px rgba(255,255,255,0.5),
+        inset 0 -1px 2px rgba(0,0,0,0.1);
+    position: relative;
+}
+
+.ceramic-body::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: repeating-linear-gradient(
+        90deg,
+        transparent,
+        transparent 2px,
+        rgba(0,0,0,0.02) 2px,
+        rgba(0,0,0,0.02) 4px
+    );
+    border-radius: 8px;
+    pointer-events: none;
+}
+
+.band {
+    width: 18px;
+    height: 50px;
+    border-radius: 3px;
+    box-shadow: 
+        inset 0 2px 4px rgba(255,255,255,0.3),
+        inset 0 -2px 4px rgba(0,0,0,0.2),
+        0 2px 4px rgba(0,0,0,0.2);
+    position: relative;
+    transition: all 0.3s ease;
+}
+
+.resistor-display.small .band {
+    width: 14px;
+    height: 38px;
+}
+
+.band.multiplier {
+    margin-left: 8px;
+}
+
+.band.tolerance {
+    margin-left: 8px;
+}
+
+/* Color Selectors */
+.color-selectors {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.selector-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.selector-group label {
+    font-weight: 600;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.selector-group select {
+    padding: 12px;
+    border: 2px solid var(--border);
+    border-radius: 8px;
+    background: white;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.selector-group select:hover {
+    border-color: var(--accent);
+}
+
+.selector-group select:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.1);
+}
+
+/* Result Box */
+.result-box {
+    background: linear-gradient(135deg, #1f2937 0%, #374151 100%);
+    border-radius: 12px;
+    padding: 25px;
+    text-align: center;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+}
+
+.result-value {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: #10b981;
+    text-shadow: 0 0 20px rgba(16, 185, 129, 0.3);
+    margin-bottom: 8px;
+    font-family: 'Courier New', monospace;
+}
+
+.result-details {
+    color: #9ca3af;
+    font-size: 1.1rem;
+}
+
+/* Reverse Calculator */
+.input-group {
+    margin-bottom: 20px;
+}
+
+.input-group label {
+    display: block;
+    font-weight: 600;
+    color: var(--text-secondary);
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+    letter-spacing: 0.5px;
+}
+
+.value-input {
+    display: flex;
+    gap: 10px;
+}
+
+.value-input input {
+    flex: 1;
+    padding: 14px;
+    border: 2px solid var(--border);
+    border-radius: 8px;
+    font-size: 1.1rem;
+    transition: all 0.3s ease;
+}
+
+.value-input input:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.1);
+}
+
+.value-input select, #tolerance-select {
+    padding: 14px;
+    border: 2px solid var(--border);
+    border-radius: 8px;
+    background: white;
+    font-size: 1rem;
+    cursor: pointer;
+    min-width: 100px;
+}
+
+.calc-btn {
+    width: 100%;
+    padding: 16px;
+    background: linear-gradient(135deg, var(--accent) 0%, var(--accent-hover) 100%);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-bottom: 20px;
+}
+
+.calc-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(5, 150, 105, 0.3);
+}
+
+.reverse-result {
+    display: none;
+    background: #f3f4f6;
+    border-radius: 12px;
+    padding: 20px;
+    animation: fadeIn 0.3s ease;
+}
+
+.reverse-result.show {
+    display: block;
+}
+
+.color-code-text {
+    text-align: center;
+    font-size: 1.1rem;
+    color: var(--text-secondary);
+    margin-top: 15px;
+}
+
+/* Reference Table */
+.reference-section {
+    margin-top: 40px;
+    padding-top: 30px;
+    border-top: 2px solid var(--border);
+}
+
+.reference-section h3 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: var(--text-primary);
+    font-size: 1.3rem;
+}
+
+.color-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.95rem;
+}
+
+.color-table th,
+.color-table td {
+    padding: 12px;
+    text-align: center;
+    border-bottom: 1px solid var(--border);
+}
+
+.color-table th {
+    background: #f3f4f6;
+    font-weight: 600;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    letter-spacing: 0.5px;
+}
+
+.color-table tr:hover {
+    background: #f9fafb;
+}
+
+.color-swatch {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    border-radius: 4px;
+    margin-right: 8px;
+    vertical-align: middle;
+    border: 1px solid var(--border);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+/* Footer */
+footer {
+    background: #f3f4f6;
+    padding: 20px;
+    text-align: center;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+    header h1 {
+        font-size: 1.8rem;
+    }
+    
+    main {
+        padding: 20px;
+    }
+    
+    .result-value {
+        font-size: 1.8rem;
+    }
+    
+    .color-selectors {
+        grid-template-columns: 1fr 1fr;
+    }
+    
+    .band {
+        width: 14px;
+        height: 40px;
+    }
+    
+    .wire {
+        width: 30px;
+    }
+}
+
+/* Color-specific band styling */
+.band[data-color="black"] { background: var(--color-black) !important; }
+.band[data-color="brown"] { background: var(--color-brown) !important; }
+.band[data-color="red"] { background: var(--color-red) !important; }
+.band[data-color="orange"] { background: var(--color-orange) !important; }
+.band[data-color="yellow"] { background: var(--color-yellow) !important; }
+.band[data-color="green"] { background: var(--color-green) !important; }
+.band[data-color="blue"] { background: var(--color-blue) !important; }
+.band[data-color="violet"] { background: var(--color-violet) !important; }
+.band[data-color="gray"] { background: var(--color-gray) !important; }
+.band[data-color="white"] { background: var(--color-white) !important; border: 1px solid #ddd; }
+.band[data-color="gold"] { background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 50%, #fbbf24 100%) !important; }
+.band[data-color="silver"] { background: linear-gradient(135deg, #9ca3af 0%, #6b7280 50%, #9ca3af 100%) !important; }
